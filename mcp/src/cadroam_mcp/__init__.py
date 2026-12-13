@@ -1,0 +1,1 @@
+"""CadRoam MCP server."""

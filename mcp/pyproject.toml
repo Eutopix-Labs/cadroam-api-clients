@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cadroam-mcp"
+version = "0.1.0"
+description = "MCP server for AI agents: convert and measure STEP, IGES, DXF, DWG and Inventor CAD files with the CadRoam API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["cadroam>=0.1.0", "mcp>=1.2"]
+keywords = ["mcp", "model-context-protocol", "cad", "step", "iges", "dwg", "stl", "glb", "3d"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+[project.urls]
+Homepage = "https://cadroam.com/api/"
+Source = "https://github.com/Eutopix-Labs/cadroam-api-clients"
+
+[project.scripts]
+cadroam-mcp = "cadroam_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cadroam_mcp"]

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cadroam"
+version = "0.1.0"
+description = "Convert STEP, IGES, DXF, DWG, ACIS and Inventor files to GLB, STL, OBJ or measurements with the CadRoam API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["cad", "step", "iges", "dwg", "dxf", "stl", "glb", "gltf", "obj", "3d", "converter", "api"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Manufacturing",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://cadroam.com/api/"
+Documentation = "https://cadroam.com/api/"
+Source = "https://github.com/Eutopix-Labs/cadroam-api-clients"
+
+[project.scripts]
+cadroam = "cadroam.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cadroam"]

@@ -1,0 +1,19 @@
+{
+  "name": "cadroam",
+  "version": "0.1.0",
+  "description": "Convert STEP, IGES, DXF, DWG, ACIS and Inventor files to GLB, STL, OBJ or measurements with the CadRoam API",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.mjs" }
+  },
+  "bin": { "cadroam": "./cli.mjs" },
+  "files": ["index.mjs", "index.d.ts", "cli.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["cad", "step", "iges", "dwg", "dxf", "stl", "glb", "gltf", "obj", "3d", "converter", "api"],
+  "homepage": "https://cadroam.com/api/",
+  "repository": { "type": "git", "url": "git+https://github.com/Eutopix-Labs/cadroam-api-clients.git", "directory": "node" },
+  "license": "MIT"
+}
