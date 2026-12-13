@@ -1,0 +1,27 @@
+# Publishes cadroam and cadroam-mcp to PyPI with Trusted Publishing (no tokens).
+# Trigger: push a tag like py-v0.1.0. PyPI side: each project lists this repo,
+# workflow release-pypi.yml and environment "pypi" as a trusted publisher.
+name: release-pypi
+on:
+  push:
+    tags: ["py-v*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: python -m unittest discover -s python/tests
+      - run: cd python && uv build --out-dir ../dist/cadroam
+      - run: cd mcp && uv build --out-dir ../dist/cadroam-mcp
+      - name: Publish cadroam
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: dist/cadroam }
+      - name: Publish cadroam-mcp
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: dist/cadroam-mcp }
