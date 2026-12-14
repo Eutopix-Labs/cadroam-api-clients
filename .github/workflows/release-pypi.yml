@@ -21,7 +21,7 @@ jobs:
       - run: cd mcp && uv build --out-dir ../dist/cadroam-mcp
       - name: Publish cadroam
         uses: pypa/gh-action-pypi-publish@release/v1
-        with: { packages-dir: dist/cadroam }
+        with: { packages-dir: dist/cadroam, skip-existing: true }
       - name: Publish cadroam-mcp
         uses: pypa/gh-action-pypi-publish@release/v1
-        with: { packages-dir: dist/cadroam-mcp }
+        with: { packages-dir: dist/cadroam-mcp, skip-existing: true }
