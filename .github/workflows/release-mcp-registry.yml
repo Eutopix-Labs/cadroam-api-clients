@@ -1,0 +1,24 @@
+# Publishes mcp/server.json to the official MCP registry with GitHub OIDC
+# (no tokens). Run after the matching cadroam-mcp version is on PyPI.
+name: release-mcp-registry
+on:
+  workflow_dispatch:
+  push:
+    tags: ["mcp-v*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        working-directory: mcp
+        run: ../mcp-publisher publish
