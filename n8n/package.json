@@ -1,0 +1,56 @@
+{
+	"name": "n8n-nodes-cadroam",
+	"version": "0.1.0",
+	"description": "n8n node for the CadRoam CAD conversion API: STEP, IGES, DXF, DWG, SAT, SAB and Inventor files to GLB, STL, OBJ or measurements",
+	"license": "MIT",
+	"homepage": "https://cadroam.com/api/",
+	"keywords": [
+		"n8n-community-node-package",
+		"cad",
+		"step",
+		"dwg",
+		"dxf",
+		"stl",
+		"glb",
+		"cadroam"
+	],
+	"author": {
+		"name": "Eutopix Labs",
+		"email": "support@cadroam.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Eutopix-Labs/cadroam-api-clients.git",
+		"directory": "n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/CadRoamApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/CadRoam/CadRoam.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
