@@ -1,0 +1,209 @@
+openapi: 3.1.0
+info:
+  title: CadRoam CAD Conversion API
+  version: 1.0.0
+  summary: Convert STEP, IGES, DXF, DWG, SAT, SAB and Inventor files to GLB, STL, OBJ or measurements.
+  description: |
+    Send a CAD file as the raw request body and get back a mesh (GLB, STL or OBJ) or a JSON
+    report with bounding box, volume, surface area and watertightness.
+
+    Accepted inputs: STEP (.step, .stp, .p21), IGES (.iges, .igs), DXF, DWG, ACIS SAT/SAB,
+    Inventor IPT/IAM. The input format is taken from the `filename` extension (or `format`) and
+    checked against the file content.
+
+    A free trial key (10 conversions, 30 days, 25 MB, no card) is available at
+    https://api.cadroam.com/trial. Documentation: https://cadroam.com/api/.
+  contact:
+    name: CadRoam support
+    email: support@cadroam.com
+    url: https://cadroam.com/api/
+  license:
+    name: Proprietary
+    url: https://cadroam.com/api/
+servers:
+  - url: https://api.cadroam.com
+    description: Production
+security:
+  - bearerAuth: []
+tags:
+  - name: Conversion
+  - name: Account
+paths:
+  /v1/convert:
+    post:
+      tags: [Conversion]
+      operationId: convertCadFile
+      summary: Convert or measure a CAD file
+      description: |
+        The request body is the raw file (not multipart). A failed conversion is not charged.
+        On success, `X-Conversions-Remaining` reports the credits left, `X-Conversion-Ms` the
+        conversion time, and for mesh outputs `X-Measurements` carries the measurements as JSON.
+      parameters:
+        - name: to
+          in: query
+          description: Output format. `json` returns measurements only.
+          schema:
+            type: string
+            enum: [glb, stl, obj, json]
+            default: glb
+        - name: filename
+          in: query
+          description: Original file name; its extension selects the input format.
+          schema:
+            type: string
+            examples: [part.step]
+        - name: format
+          in: query
+          description: Input format, if the file name has no usable extension.
+          schema:
+            type: string
+            enum: [step, stp, p21, iges, igs, dxf, dwg, sat, sab, ipt, iam]
+      requestBody:
+        required: true
+        description: The raw CAD file bytes.
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              contentMediaType: application/octet-stream
+      responses:
+        "200":
+          description: Converted file, or measurements when `to=json`.
+          headers:
+            X-Conversions-Remaining:
+              description: Conversions left on the key.
+              schema: { type: integer }
+            X-Conversion-Ms:
+              description: Conversion time in milliseconds.
+              schema: { type: integer }
+            X-Measurements:
+              description: Measurements as compact JSON (mesh outputs only).
+              schema: { type: string }
+            Content-Disposition:
+              description: Attachment file name (mesh outputs only).
+              schema: { type: string }
+          content:
+            model/gltf-binary:
+              schema: { type: string, contentMediaType: model/gltf-binary }
+            model/stl:
+              schema: { type: string, contentMediaType: model/stl }
+            model/obj:
+              schema: { type: string, contentMediaType: model/obj }
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Measurements"
+        "400":
+          description: "`bad_output` (unknown `to`) or `empty` (no body)."
+          content: &errorContent
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: "`unauthorized`: missing or invalid API key."
+          content: *errorContent
+        "402":
+          description: "`quota_exhausted`: no conversions left this period."
+          content: *errorContent
+        "408":
+          description: "`upload_stalled` or `upload_too_slow` (under 64 KB/s). Not charged."
+          content: *errorContent
+        "413":
+          description: "`too_large`: file exceeds the plan limit (25 MB trial, 50 to 130 MB paid)."
+          content: *errorContent
+        "415":
+          description: "`unsupported_format`, `format_mismatch` or `unrecognised_file`."
+          content: *errorContent
+        "422":
+          description: "`conversion_failed`, `no_geometry`, `flat_drawing` (2D drawing to STL), `too_complex` or `timeout`. Not charged."
+          content: *errorContent
+        "429":
+          description: "`rate_limited` or `too_many_concurrent`. Retry after `Retry-After` seconds."
+          headers:
+            Retry-After:
+              schema: { type: integer }
+          content: *errorContent
+        "500":
+          description: "`internal` or `bad_output`."
+          content: *errorContent
+        "503":
+          description: "`busy`: capacity is full; retry after `Retry-After` seconds."
+          headers:
+            Retry-After:
+              schema: { type: integer }
+          content: *errorContent
+  /v1/usage:
+    get:
+      tags: [Account]
+      operationId: getUsage
+      summary: Plan, quota and conversions remaining
+      responses:
+        "200":
+          description: Current usage for the key.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Usage" }
+              example:
+                plan: starter
+                status: active
+                period_end: 1798761600
+                monthly_quota: 300
+                used_this_period: 12
+                topup_credits: 0
+                remaining: 288
+                max_file_mb: 50
+                timeout_s: 120
+        "401":
+          description: "`unauthorized`."
+          content: *errorContent
+        "429":
+          description: "`rate_limited`."
+          content: *errorContent
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: crk_live_...
+      description: "API key sent as `Authorization: Bearer crk_live_...`."
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              examples: [unsupported_format]
+            message:
+              type: string
+    Measurements:
+      type: object
+      description: Geometry report (bounding box in mm, volume, surface area, triangles, watertight). Fields may be added; ignore unknown ones.
+      additionalProperties: true
+    Usage:
+      type: object
+      properties:
+        plan:
+          type: string
+          description: Plan name (none, starter, pro, scale).
+        status:
+          type: [string, "null"]
+          description: Subscription status.
+        period_end:
+          type: [integer, string, "null"]
+          description: End of the current billing period, if any.
+        monthly_quota:
+          type: integer
+        used_this_period:
+          type: integer
+        topup_credits:
+          type: integer
+        remaining:
+          type: integer
+          description: Plan quota left plus top-up credits.
+        max_file_mb:
+          type: integer
+        timeout_s:
+          type: integer

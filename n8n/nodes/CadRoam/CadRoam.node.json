@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-cadroam.cadRoam",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Development"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://cadroam.com/api/" }],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/Eutopix-Labs/cadroam-api-clients/tree/main/n8n" }
+		]
+	}
+}
