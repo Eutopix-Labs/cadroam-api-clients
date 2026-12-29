@@ -5,12 +5,12 @@
   "description": "Convert and measure STEP, IGES, DXF, DWG, SAT and Inventor files: GLB/STL/OBJ, volume, bbox, area",
   "websiteUrl": "https://cadroam.com/api/",
   "repository": { "url": "https://github.com/Eutopix-Labs/cadroam-api-clients", "source": "github", "subfolder": "mcp" },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "cadroam-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "CADROAM_API_KEY", "description": "CadRoam API key (https://api.cadroam.com/buy)", "isRequired": true, "isSecret": true },

@@ -41,7 +41,7 @@ def _checked(path: str, label: str) -> str:
 def _client() -> cadroam.Client:
     client = cadroam.Client()
     if not client.api_key:
-        raise ToolError("CADROAM_API_KEY is not set. Get an API key at https://cadroam.com/api/ "
+        raise ToolError("CADROAM_API_KEY is not set. Get a free trial key at https://api.cadroam.com/trial "
                          "and add it to this MCP server's environment.")
     return client
 
@@ -75,12 +75,18 @@ def convert_cad_file(input_path: str, to: str = "glb", output_path: Optional[str
 
 
 @mcp.tool()
-def measure_cad_file(input_path: str) -> Dict[str, Any]:
+def measure_cad_file(input_path: str, max_parts: int = 50) -> Dict[str, Any]:
     """Measure a local CAD file (STEP, IGES, DXF, DWG, SAT/SAB, IPT/IAM) without writing a mesh:
     bounding box and size in mm, volume (mm3), surface area (mm2), triangle and part counts,
     and whether the solid is watertight. Useful for quoting 3D printing or machining.
+    For assemblies, part_list has the name, size, area and volume of the first max_parts parts.
     Uses one conversion from the CadRoam plan."""
-    return _call(_client().measure, _checked(input_path, "Input"))
+    result = _call(_client().measure, _checked(input_path, "Input"))
+    # A large assembly has up to 1,000 entries: keep the agent's context small.
+    listed = result.get("part_list")
+    if isinstance(listed, list) and len(listed) > max(max_parts, 0):
+        result = {**result, "part_list": listed[:max(max_parts, 0)], "part_list_truncated": True}
+    return result
 
 
 @mcp.tool()

@@ -7,7 +7,7 @@ GLB, STL, OBJ or measurements (bounding box, volume, surface area, watertightnes
     print(result.measurements["volume_mm3"], result.conversions_remaining)
 
 Every conversion uses one conversion from your plan or top-up credits.
-Get a key at https://cadroam.com/api/.
+Free trial key: https://api.cadroam.com/trial. Docs: https://cadroam.com/api/.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional, Union
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Client", "CadroamError", "ConversionResult", "INPUT_EXTENSIONS", "OUTPUT_FORMATS"]
 
 DEFAULT_BASE_URL = "https://api.cadroam.com"
@@ -28,7 +28,7 @@ OUTPUT_FORMATS = ("glb", "stl", "obj", "json")
 _CHUNK = 1 << 20
 
 HINTS = {
-    401: "Missing or invalid API key. Set CADROAM_API_KEY (get one at https://cadroam.com/api/).",
+    401: "Missing or invalid API key. Set CADROAM_API_KEY (free trial key: https://api.cadroam.com/trial).",
     402: "No conversions left this period. Upgrade or add a top-up at https://api.cadroam.com/dashboard.",
     408: "The upload stalled or was too slow (needs about 64 KB/s). Not charged.",
     413: "The file is larger than your plan allows (Starter 50 MB, Pro 100 MB, Scale 130 MB).",

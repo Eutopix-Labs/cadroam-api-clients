@@ -5,7 +5,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 MEAS = {"triangles": 12, "volume_mm3": 1000.0, "watertight": True,
-        "bbox_mm": {"min": [0, 0, 0], "max": [10, 10, 10], "size": [10, 10, 10]}}
+        "bbox_mm": {"min": [0, 0, 0], "max": [10, 10, 10], "size": [10, 10, 10]},
+        "part_list": [{"name": f"Part {i}", "volume_mm3": 1.0} for i in range(60)]}
 MESH = b"glTF-fake-mesh-bytes" * 1000
 
 

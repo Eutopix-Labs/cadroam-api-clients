@@ -1,7 +1,7 @@
 # Directory listings: status and ready-to-paste copy
 
 Contact for every listing: support@cadroam.com. Logo (512 px PNG, real asset): https://cadroam.com/cadroam-icon-v2.png (192 px: https://cadroam.com/cadroam-icon-v2-192.png).
-OpenAPI spec: `openapi/openapi.yaml` in this repo (https://raw.githubusercontent.com/Eutopix-Labs/cadroam-api-clients/main/openapi/openapi.yaml once merged). The API itself does not serve `/openapi.json` (it redirects to https://cadroam.com/api/).
+OpenAPI spec: `openapi/openapi.yaml` in this repo (https://raw.githubusercontent.com/Eutopix-Labs/cadroam-api-clients/main/openapi/openapi.yaml). The API serves the same document at https://api.cadroam.com/openapi.json from the next deploy (redirects to the docs until then).
 
 ## Status (16 Dec 2026)
 
@@ -22,7 +22,7 @@ OpenAPI spec: `openapi/openapi.yaml` in this repo (https://raw.githubusercontent
 - Name: CadRoam CAD Conversion API
 - Tagline (<=80): Convert STEP, DWG, DXF and IGES to GLB, STL or OBJ with one HTTP call.
 - Short description (<=200): REST API that converts STEP, IGES, DXF, DWG, ACIS SAT/SAB and Inventor IPT files to GLB, STL or OBJ, or returns bounding box, volume and surface area as JSON.
-- Description: POST the raw CAD file to `/v1/convert?to=glb|stl|obj|json` with a Bearer key and get the converted mesh back, or a JSON report with bounding box (mm), volume, surface area, triangle count and watertightness. Built for 3D print quoting, web viewers, manufacturing quote tools and automation (n8n, Make, Zapier via HTTP). Inputs: STEP, IGES, DXF, DWG, SAT, SAB, IPT/IAM. Failed conversions are not charged. Free trial key: 10 conversions, 30 days, 25 MB, no card, at https://api.cadroam.com/trial.
+- Description: POST the raw CAD file to `/v1/convert?to=glb|stl|obj|json` with a Bearer key and get the converted mesh back, or a JSON report with bounding box (mm), volume, surface area, triangle count and watertightness, for the whole file and for each named part. GLB files keep part names and source colours. Built for 3D print quoting, web viewers, manufacturing quote tools and automation (n8n, Make, Zapier via HTTP). Inputs: STEP, IGES, DXF, DWG, SAT, SAB, IPT/IAM. Failed conversions are not charged. Free trial key: 10 conversions, 30 days, 25 MB, no card, at https://api.cadroam.com/trial.
 - Tags: cad, step, dwg, dxf, iges, stl, glb, obj, 3d, file conversion, manufacturing, 3d printing, mcp
 - Category: Data / Tools / Developer Tools (RapidAPI: "Tools"; Postman: "Developer Productivity"; Apify: "Developer tools")
 - Links: docs https://cadroam.com/api/ · site https://cadroam.com · repo https://github.com/Eutopix-Labs/cadroam-api-clients · PyPI `cadroam`, `cadroam-mcp` · npm `cadroam`

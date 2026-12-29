@@ -6,6 +6,15 @@ export declare const HINTS: Record<number, string>;
 
 export type OutputFormat = "glb" | "stl" | "obj" | "json";
 
+export interface Part {
+  name: string;
+  triangles: number;
+  bbox_mm: Measurements["bbox_mm"];
+  surface_area_mm2: number;
+  volume_mm3: number | null;
+  watertight: boolean;
+}
+
 export interface Measurements {
   input_bytes: number;
   triangles: number;
@@ -20,6 +29,8 @@ export interface Measurements {
   nonmanifold_edges: number;
   warning: string | null;
   engine: string;
+  /** `to: "json"` / `measure()` only: the first 1,000 parts. `volume_mm3` is null when a part is not closed. */
+  part_list?: Part[];
   [key: string]: unknown;
 }
 

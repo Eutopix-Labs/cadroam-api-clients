@@ -14,13 +14,13 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import path from "node:path";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const DEFAULT_BASE_URL = "https://api.cadroam.com";
 export const INPUT_EXTENSIONS = ["step", "stp", "p21", "iges", "igs", "dxf", "dwg", "sat", "sab", "ipt", "iam"];
 export const OUTPUT_FORMATS = ["glb", "stl", "obj", "json"];
 
 export const HINTS = {
-  401: "Missing or invalid API key. Set CADROAM_API_KEY (get one at https://cadroam.com/api/).",
+  401: "Missing or invalid API key. Set CADROAM_API_KEY (free trial key: https://api.cadroam.com/trial).",
   402: "No conversions left this period. Upgrade or add a top-up at https://api.cadroam.com/dashboard.",
   408: "The upload stalled or was too slow (needs about 64 KB/s). Not charged.",
   413: "The file is larger than your plan allows (Starter 50 MB, Pro 100 MB, Scale 130 MB).",

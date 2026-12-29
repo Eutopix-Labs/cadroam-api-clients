@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: CadRoam CAD Conversion API
-  version: 1.0.0
+  version: 1.1.0
   summary: Convert STEP, IGES, DXF, DWG, SAT, SAB and Inventor files to GLB, STL, OBJ or measurements.
   description: |
     Send a CAD file as the raw request body and get back a mesh (GLB, STL or OBJ) or a JSON
@@ -38,6 +38,10 @@ paths:
         The request body is the raw file (not multipart). A failed conversion is not charged.
         On success, `X-Conversions-Remaining` reports the credits left, `X-Conversion-Ms` the
         conversion time, and for mesh outputs `X-Measurements` carries the measurements as JSON.
+
+        GLB files are in metres and Y-up, as glTF requires, with one named node per part and
+        the source colours where the engine reads them. OBJ files hold one object per part. STL,
+        OBJ and all measurements stay in millimetres on the axes of the source file.
       parameters:
         - name: to
           in: query
@@ -77,7 +81,7 @@ paths:
               description: Conversion time in milliseconds.
               schema: { type: integer }
             X-Measurements:
-              description: Measurements as compact JSON (mesh outputs only).
+              description: Measurements as compact JSON, without `part_list` (mesh outputs only).
               schema: { type: string }
             Content-Disposition:
               description: Attachment file name (mesh outputs only).
@@ -180,8 +184,45 @@ components:
               type: string
     Measurements:
       type: object
-      description: Geometry report (bounding box in mm, volume, surface area, triangles, watertight). Fields may be added; ignore unknown ones.
+      description: Geometry report. Fields may be added; ignore unknown ones.
       additionalProperties: true
+      properties:
+        bbox_mm: { $ref: "#/components/schemas/BoundingBox" }
+        volume_mm3: { type: number }
+        surface_area_mm2: { type: number }
+        triangles: { type: integer }
+        watertight: { type: boolean }
+        open_edges: { type: integer }
+        warning: { type: [string, "null"] }
+        parts:
+          type: integer
+          description: Number of parts in the source file.
+        part_list:
+          type: array
+          maxItems: 1000
+          description: "`to=json` only: the first 1,000 parts, measured one by one."
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              triangles: { type: integer }
+              bbox_mm: { $ref: "#/components/schemas/BoundingBox" }
+              surface_area_mm2: { type: number }
+              volume_mm3:
+                type: [number, "null"]
+                description: null when the part is not a closed solid.
+              watertight: { type: boolean }
+    BoundingBox:
+      type: object
+      properties:
+        min: { $ref: "#/components/schemas/Point" }
+        max: { $ref: "#/components/schemas/Point" }
+        size: { $ref: "#/components/schemas/Point" }
+    Point:
+      type: array
+      items: { type: number }
+      minItems: 3
+      maxItems: 3
     Usage:
       type: object
       properties:
