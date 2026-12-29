@@ -13,7 +13,7 @@
       "version": "0.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
-        { "name": "CADROAM_API_KEY", "description": "CadRoam API key (https://api.cadroam.com/buy)", "isRequired": true, "isSecret": true },
+        { "name": "CADROAM_API_KEY", "description": "CadRoam API key: free trial key at https://api.cadroam.com/trial, plans at https://api.cadroam.com/buy", "isRequired": true, "isSecret": true },
         { "name": "CADROAM_MCP_ROOTS", "description": "Optional folders the tools may read and write", "isRequired": false }
       ]
     }
